@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Goheen;Ben;;;
+FN:Ben Goheen
+ORG:Anderson Realty
+TITLE:Realtor
+TEL;TYPE=CELL,VOICE:+16519834040
+EMAIL;TYPE=INTERNET,PREF:ben@bengoheen.com
+URL:https://bengoheen.com
+ADR;TYPE=WORK:;;;St. Paul;MN;;USA
+NOTE:Twin Cities Realtor with 25 years of residential appraisal experience.
+END:VCARD
