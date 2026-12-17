@@ -59,6 +59,22 @@
   footer a { text-decoration: underline; text-underline-offset: 2px; }
   .name { font-weight: 600; color: var(--ink); }
   .eho { margin-top: 10px; display: flex; align-items: center; gap: 6px; font-size: 12px; }
+  .news { margin: 20px 24px 0; padding: 20px; border-radius: 14px; background: var(--tint); border: 1px solid #D3DEEC; display: flex; flex-direction: column; gap: 12px; }
+  .news-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .news h2 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700; color: var(--blue-dark); }
+  .pill { font-size: 12px; font-weight: 600; color: var(--blue); background: #FFFFFF; border: 1px solid #D3DEEC; border-radius: 999px; padding: 3px 10px; }
+  .news p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--body); }
+  .news form { display: flex; flex-direction: column; gap: 8px; margin: 0; }
+  .news label { font-size: 13px; font-weight: 600; }
+  .news-row { display: flex; gap: 8px; }
+  .news input { flex: 1; min-width: 0; height: 46px; padding: 0 12px; border: 1px solid #C7D3E3; border-radius: 10px; background: #FFFFFF; font: inherit; font-size: 16px; color: var(--ink); }
+  .news button { height: 46px; padding: 0 18px; border: 0; border-radius: 10px; background: var(--blue); color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .news button:hover { background: var(--blue-dark); }
+  .news small { font-size: 12px; color: var(--muted); }
+  .news-done { background: #FFFFFF; border: 1px solid #D3DEEC; border-radius: 10px; padding: 14px; text-align: center; display: flex; flex-direction: column; gap: 4px; }
+  .news-done[hidden] { display: none; }
+  .news-done strong { font-size: 15px; color: var(--blue-dark); }
+  .news-done span { font-size: 13px; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -102,29 +118,41 @@
     -->
   </div>
 
-  <!-- Newsletter signup goes here once Sender is set up -->
+  <section class="news" id="newsletter">
+    <div class="news-head">
+      <h2>Twin Cities Market Notes</h2>
+      <span class="pill">Monthly</span>
+    </div>
+    <p>A short note each month on local home values and what's selling, from an appraiser's point of view.</p>
+    <form id="news-form">
+      <label for="nl-email">Email address</label>
+      <div class="news-row">
+        <input id="nl-email" name="email" type="email" required placeholder="you@example.com" autocomplete="email">
+        <button type="submit">Subscribe</button>
+      </div>
+      <small>Once a month. Unsubscribe anytime.</small>
+    </form>
+    <div class="news-done" id="news-done" hidden>
+      <strong>Almost done</strong>
+      <span>Send the email that just opened and you're on the list.</span>
+    </div>
+  </section>
 
   <section class="why">
     <h2>Why an appraiser?</h2>
     <p>I've valued thousands of homes across the seven-county metro. That means pricing grounded in real sales, and fewer surprises when the buyer's appraisal comes in.</p>
   </section>
 
-  <!-- Add when you have the links:
   <nav class="links" aria-label="More about Ben">
-    <a href="YOUR-GOOGLE-PROFILE-LINK">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.8 7.5A9 9 0 1 0 21 12h-8.5"></path></svg>
-      Google
-    </a>
-    <a href="YOUR-INSTAGRAM-LINK">
+    <a href="https://www.instagram.com/bgoheen/">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"></rect><path d="M16 11.4A4 4 0 1 1 12.6 8 4 4 0 0 1 16 11.4z"></path><line x1="17.5" y1="6.5" x2="17.5" y2="6.5"></line></svg>
       Instagram
     </a>
-    <a href="YOUR-ANDERSON-BIO-LINK">
+    <a href="https://andersonrealtymn.com/ben-goheen/">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
       Agent bio
     </a>
   </nav>
-  -->
 
   <footer>
     <div class="name">Ben Goheen · <a href="tel:+16519834040">651-983-4040</a></div>
@@ -137,5 +165,17 @@
     </div>
   </footer>
 </main>
+<script>
+  // Interim signup until Sender is connected: opens an email to Ben with the subscriber's address.
+  document.getElementById('news-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = document.getElementById('nl-email').value.trim();
+    if (!email) return;
+    var body = 'Please add ' + email + ' to Twin Cities Market Notes.';
+    window.location.href = 'mailto:ben@bengoheen.com?subject=' + encodeURIComponent('Newsletter signup') + '&body=' + encodeURIComponent(body);
+    this.hidden = true;
+    document.getElementById('news-done').hidden = false;
+  });
+</script>
 </body>
 </html>
