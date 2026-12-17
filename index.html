@@ -76,6 +76,24 @@
   .news-done strong { font-size: 15px; color: var(--blue-dark); }
   .news-done span { font-size: 13px; color: var(--muted); }
 </style>
+<script>
+  (function (s, e, n, d, er) {
+    s['Sender'] = er;
+    s[er] = s[er] || function () {
+      (s[er].q = s[er].q || []).push(arguments)
+    }, s[er].l = 1 * new Date();
+    s[er].on = function(event, callback) {
+      s[er].listeners = s[er].listeners || {};
+      (s[er].listeners[event] = s[er].listeners[event] || []).push(callback);
+    };
+    var a = e.createElement(n),
+        m = e.getElementsByTagName(n)[0];
+    a.async = 1;
+    a.src = d;
+    m.parentNode.insertBefore(a, m)
+  })(window, document, 'script', 'https://cdn.sender.net/accounts_resources/universal.js', 'sender');
+  sender('f5eadc3f731260')
+</script>
 </head>
 <body>
 <main class="card">
@@ -124,18 +142,7 @@
       <span class="pill">Monthly</span>
     </div>
     <p>A short note each month on local home values and what's selling, from an appraiser's point of view.</p>
-    <form id="news-form">
-      <label for="nl-email">Email address</label>
-      <div class="news-row">
-        <input id="nl-email" name="email" type="email" required placeholder="you@example.com" autocomplete="email">
-        <button type="submit">Subscribe</button>
-      </div>
-      <small>Once a month. Unsubscribe anytime.</small>
-    </form>
-    <div class="news-done" id="news-done" hidden>
-      <strong>Almost done</strong>
-      <span>Send the email that just opened and you're on the list.</span>
-    </div>
+    <div style="text-align: left" class="sender-form-field" data-sender-form-id="346dafa1491cf89btPA"></div>
   </section>
 
   <section class="why">
@@ -144,6 +151,10 @@
   </section>
 
   <nav class="links" aria-label="More about Ben">
+    <a href="https://maps.app.goo.gl/oH3XzMCTKX6aPbpp8">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.8 7.5A9 9 0 1 0 21 12h-8.5"></path></svg>
+      Google
+    </a>
     <a href="https://www.instagram.com/bgoheen/">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"></rect><path d="M16 11.4A4 4 0 1 1 12.6 8 4 4 0 0 1 16 11.4z"></path><line x1="17.5" y1="6.5" x2="17.5" y2="6.5"></line></svg>
       Instagram
@@ -165,17 +176,5 @@
     </div>
   </footer>
 </main>
-<script>
-  // Interim signup until Sender is connected: opens an email to Ben with the subscriber's address.
-  document.getElementById('news-form').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var email = document.getElementById('nl-email').value.trim();
-    if (!email) return;
-    var body = 'Please add ' + email + ' to Twin Cities Market Notes.';
-    window.location.href = 'mailto:ben@bengoheen.com?subject=' + encodeURIComponent('Newsletter signup') + '&body=' + encodeURIComponent(body);
-    this.hidden = true;
-    document.getElementById('news-done').hidden = false;
-  });
-</script>
 </body>
 </html>
