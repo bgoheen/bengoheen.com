@@ -176,5 +176,38 @@
     </div>
   </footer>
 </main>
+<script>
+  // Restyle Sender's embedded form (it renders inside a shadow root, so page CSS can't reach it).
+  (function () {
+    var css = [
+      '.fbr-box, .sender-main { width: 100% !important; max-width: none !important; }',
+      '.sender-main { background: transparent !important; border: 0 !important; border-radius: 0 !important; }',
+      '.sender-main > .sender-block-container { padding: 0 !important; }',
+      '.sender-block-container, .sender-block__inner-blocks { width: 100% !important; }',
+      '.sender-block__inner-blocks.is-direction-row { flex-direction: column !important; align-items: stretch !important; gap: 10px !important; }',
+      '.fb-field { width: 100% !important; max-width: none !important; flex: 1 1 auto !important; }',
+      '.fb-field__label { font-family: Inter, system-ui, sans-serif !important; font-size: 13px !important; font-weight: 600 !important; color: #141C28 !important; margin-bottom: 4px !important; }',
+      '.fb-field__label * { color: #46567A !important; }',
+      '.fb-field__control { width: 100% !important; height: 46px !important; box-sizing: border-box !important; border: 1px solid #C7D3E3 !important; border-radius: 10px !important; font-family: Inter, system-ui, sans-serif !important; font-size: 16px !important; color: #141C28 !important; padding: 0 12px !important; }',
+      '.fb-field__control:focus { outline: 2px solid rgba(70, 86, 122, 0.35) !important; border-color: #46567A !important; }',
+      '.sender-block-button { display: flex !important; align-items: center !important; justify-content: center !important; width: 100% !important; box-sizing: border-box !important; height: 46px !important; padding: 0 18px !important; border-radius: 10px !important; background: #46567A !important; font-family: Inter, system-ui, sans-serif !important; font-size: 15px !important; font-weight: 600 !important; }',
+      '.sender-block-button:hover { background: #2E3B57 !important; }',
+      '.fbr-branding { margin-top: 12px !important; }'
+    ].join('\n');
+    function apply() {
+      var host = document.querySelector('.news .sender-form-v2');
+      if (!host || !host.shadowRoot) return false;
+      if (!host.shadowRoot.getElementById('bg-overrides')) {
+        var st = document.createElement('style');
+        st.id = 'bg-overrides';
+        st.textContent = css;
+        host.shadowRoot.appendChild(st);
+      }
+      return true;
+    }
+    var tries = 0;
+    var timer = setInterval(function () { if (apply() || ++tries > 100) clearInterval(timer); }, 100);
+  })();
+</script>
 </body>
 </html>
